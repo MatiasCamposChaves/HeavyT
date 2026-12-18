@@ -2,6 +2,7 @@ import { Head, Link, useForm } from "@inertiajs/react"
 import { useState } from "react"
 
 import DashboardShell, { card, primaryButton } from "../../dashboard/DashboardShell"
+import ExerciseImage from "../../shared/ExerciseImage"
 
 const inputClass = "h-10 w-full rounded-lg border border-[#3b4049] bg-[#171a20] px-3 text-white outline-none focus:border-[#e5253b] focus:outline-none focus:ring-2 focus:ring-[#e5253b]/30 focus:ring-offset-0"
 
@@ -89,6 +90,7 @@ function ResultForm({ locked, result, workoutId }) {
     <label className="grid gap-1 text-xs font-bold uppercase text-[#aeb2ba]">Series realizadas<input className={inputClass} disabled={locked} inputMode="numeric" min="0" step="1" type="number" value={data.exercise_result.completed_sets} onChange={(event) => update("completed_sets", nonNegativeInteger(event.target.value))} /></label>
     <div className="grid gap-3 rounded-lg border border-[#3b4049] bg-[#171a20]/60 p-3">
       <h3 className="m-0 text-sm font-extrabold uppercase text-white">{result.exercise.name}</h3>
+      <ExerciseImage name={result.exercise.name} src={result.exercise.image_url} />
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <label className="grid gap-1 text-xs font-bold uppercase text-[#aeb2ba]">Repeticiones<input className={inputClass} disabled={locked} inputMode="numeric" min="0" step="1" type="number" value={data.exercise_result.actual_repetitions} onChange={(event) => update("actual_repetitions", nonNegativeInteger(event.target.value))} /></label>
         <label className="grid gap-1 text-xs font-bold uppercase text-[#aeb2ba]">Peso utilizado (lb)<input className={inputClass} disabled={locked} inputMode="decimal" min="0" step="0.5" type="number" value={data.exercise_result.actual_weight_lb} onChange={(event) => update("actual_weight_lb", nonNegativeDecimal(event.target.value))} /></label>
@@ -97,6 +99,7 @@ function ResultForm({ locked, result, workoutId }) {
     {isPairedSet && (
       <div className="grid gap-3 rounded-lg border border-[#3b4049] bg-[#171a20]/60 p-3">
         <h3 className="m-0 text-sm font-extrabold uppercase text-white">{result.exercise.paired_exercise_name}</h3>
+        <ExerciseImage name={result.exercise.paired_exercise_name} src={result.exercise.paired_image_url} />
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <label className="grid gap-1 text-xs font-bold uppercase text-[#aeb2ba]">Repeticiones<input className={inputClass} disabled={locked} inputMode="numeric" min="0" step="1" type="number" value={data.exercise_result.paired_actual_repetitions} onChange={(event) => update("paired_actual_repetitions", nonNegativeInteger(event.target.value))} /></label>
           <label className="grid gap-1 text-xs font-bold uppercase text-[#aeb2ba]">Peso utilizado (lb)<input className={inputClass} disabled={locked} inputMode="decimal" min="0" step="0.5" type="number" value={data.exercise_result.paired_actual_weight_lb} onChange={(event) => update("paired_actual_weight_lb", nonNegativeDecimal(event.target.value))} /></label>

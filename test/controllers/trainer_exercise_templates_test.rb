@@ -52,6 +52,29 @@ class TrainerExerciseTemplatesTest < ActionDispatch::IntegrationTest
     assert_redirected_to dashboard_path
   end
 
+  test "all trainers see the catalog and only their own exercises" do
+    ExerciseCatalog.install!
+    own = @trainer.trainer_profile.exercise_templates.create!(name: "Propio", muscle_group: "Pecho")
+    other = create_user("trainer").trainer_profile.exercise_templates.create!(name: "Privado", muscle_group: "Espalda")
+    sign_in(@trainer)
+    get trainer_exercise_bank_path
+    templates = inertia_props.fetch("exercise_templates")
+    assert_equal 90, templates.count { |template| template.fetch("permanent") }
+    assert templates.any? { |template| template.fetch("id") == own.id }
+    assert_not templates.any? { |template| template.fetch("id") == other.id }
+    assert templates.select { |template| template.fetch("permanent") }.all? { |template| template.fetch("image_url").present? }
+  end
+
+  test "trainer cannot update or delete a permanent exercise" do
+    ExerciseCatalog.install!
+    template = ExerciseTemplate.find_by!(trainer_profile_id: nil)
+    sign_in(@trainer)
+    patch trainer_exercise_template_path(template), params: { exercise_template: { name: "Cambio" } }
+    assert_response :not_found
+    assert_no_difference("ExerciseTemplate.count") { delete trainer_exercise_template_path(template) }
+    assert_response :not_found
+  end
+
   test "trainer cannot edit another trainers template" do
     another_trainer = create_user("trainer")
     template = another_trainer.trainer_profile.exercise_templates.create!(
@@ -69,6 +92,10 @@ class TrainerExerciseTemplatesTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def inertia_props
+    JSON.parse(response.body.match(%r{<script data-page="app" type="application/json">(.*?)</script>}m)[1]).fetch("props")
+  end
 
   def create_user(role)
     User.create!(

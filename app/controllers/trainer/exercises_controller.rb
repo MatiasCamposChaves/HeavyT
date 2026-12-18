@@ -62,12 +62,21 @@ module Trainer
     end
 
     def exercise_params
-      params.require(:exercise)
+      attributes = params.require(:exercise)
         .permit(
           :exercise_template_id, :name, :sets, :repetitions, :rest_seconds, :suggested_weight_lb, :notes, :day_of_week,
-          :set_type, :paired_exercise_name, :drop_sets_count, :technique_notes,
+          :set_type, :paired_exercise_name, :drop_sets_count, :technique_notes, :paired_exercise_template_id,
         )
-        .except(:exercise_template_id)
+      available = ExerciseTemplate.available_to(@routine.trainer_profile)
+      if attributes[:exercise_template_id].present?
+        template = available.find(attributes[:exercise_template_id])
+        attributes[:name] = template.name
+      end
+      if attributes[:paired_exercise_template_id].present?
+        paired = available.find(attributes[:paired_exercise_template_id])
+        attributes[:paired_exercise_name] = paired.name
+      end
+      attributes
     end
 
     def normalize_positions!(day)

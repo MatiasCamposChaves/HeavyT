@@ -10,9 +10,7 @@ module Trainer
       render inertia: {
         user: user_json,
         muscle_groups: ExerciseTemplate::MUSCLE_GROUPS,
-        exercise_templates: @profile.exercise_templates.order(:name).as_json(
-          only: [ :id, :name, :muscle_group, :equipment, :notes ],
-        )
+        exercise_templates: ExerciseTemplate.available_to(@profile).order(:name).map(&:library_json)
       }
     end
 

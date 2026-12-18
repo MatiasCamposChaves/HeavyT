@@ -3,6 +3,7 @@ import { useMemo, useState } from "react"
 
 import CustomSelect from "../../dashboard/CustomSelect"
 import { primaryButton } from "../../dashboard/DashboardShell"
+import ExerciseImage from "../../shared/ExerciseImage"
 
 const inputClass = "w-full rounded-lg border border-[#3b4049] bg-[#171a20] px-3 py-2 text-white accent-[#e5253b] outline-none focus:border-[#e5253b] focus:ring-2 focus:ring-[#e5253b]/25"
 export const dayOptions = [
@@ -41,7 +42,7 @@ export default function ExerciseForm({ defaultDay = 1, exercise, exerciseTemplat
   )
   const { data, errors, patch, post, processing, setData } = useForm({
     exercise: {
-      exercise_template_id: firstTemplate?.id ? String(firstTemplate.id) : "",
+      exercise_template_id: exercise?.exercise_template_id ? String(exercise.exercise_template_id) : firstTemplate?.id ? String(firstTemplate.id) : "",
       name: exercise?.name || firstTemplate?.name || "",
       sets: exercise?.sets || 3,
       repetitions: exercise?.repetitions || 10,
@@ -49,6 +50,7 @@ export default function ExerciseForm({ defaultDay = 1, exercise, exerciseTemplat
       suggested_weight_lb: exercise?.suggested_weight_lb || "",
       set_type: exercise?.set_type || "standard",
       paired_exercise_name: exercise?.paired_exercise_name || "",
+      paired_exercise_template_id: exercise?.paired_exercise_template_id ? String(exercise.paired_exercise_template_id) : "",
       drop_sets_count: exercise?.drop_sets_count || 1,
       technique_notes: exercise?.technique_notes || "",
       notes: exercise?.notes || firstTemplate?.notes || "",
@@ -58,10 +60,17 @@ export default function ExerciseForm({ defaultDay = 1, exercise, exerciseTemplat
   const pairedExerciseOptions = useMemo(
     () => exerciseTemplates
       .filter((template) => !data.exercise.name || template.name !== data.exercise.name)
-      .map((template) => ({ label: templateLabel(template), value: template.name })),
+      .map((template) => ({ label: templateLabel(template), value: template.id })),
     [data.exercise.name, exerciseTemplates],
   )
   const needsPairedExercise = data.exercise.set_type === "bi_set" || data.exercise.set_type === "super_set"
+  const selectedTemplate = exerciseTemplates.find((template) => String(template.id) === String(data.exercise.exercise_template_id))
+  const pairedTemplate = exerciseTemplates.find((template) => String(template.id) === String(data.exercise.paired_exercise_template_id))
+
+  function choosePairedTemplate(id) {
+    const template = exerciseTemplates.find((item) => String(item.id) === String(id))
+    setData("exercise", { ...data.exercise, paired_exercise_template_id: String(id), paired_exercise_name: template?.name || "" })
+  }
 
   function update(field, value) {
     setData("exercise", { ...data.exercise, [field]: value })
@@ -105,6 +114,7 @@ export default function ExerciseForm({ defaultDay = 1, exercise, exerciseTemplat
       ...data.exercise,
       set_type: value,
       paired_exercise_name: value === "bi_set" || value === "super_set" ? data.exercise.paired_exercise_name : "",
+      paired_exercise_template_id: value === "bi_set" || value === "super_set" ? data.exercise.paired_exercise_template_id : "",
       drop_sets_count: value === "drop_set" ? data.exercise.drop_sets_count || 1 : "",
       technique_notes: value === "standard" ? "" : data.exercise.technique_notes,
     })
@@ -119,6 +129,7 @@ export default function ExerciseForm({ defaultDay = 1, exercise, exerciseTemplat
       suggested_weight_lb: "",
       set_type: "standard",
       paired_exercise_name: "",
+      paired_exercise_template_id: "",
       drop_sets_count: 1,
       technique_notes: "",
       notes: "",
@@ -168,6 +179,7 @@ export default function ExerciseForm({ defaultDay = 1, exercise, exerciseTemplat
           />
         </div>
       )}
+      <ExerciseImage name={data.exercise.name} src={selectedTemplate?.image_url || exercise?.image_url} />
       {editing && (
         <CustomSelect
           buttonClassName={inputClass}
@@ -209,8 +221,8 @@ export default function ExerciseForm({ defaultDay = 1, exercise, exerciseTemplat
               labelClassName="grid gap-1 text-xs font-bold uppercase text-[#aeb2ba]"
               options={pairedExerciseOptions}
               placeholder="Selecciona del banco"
-              value={data.exercise.paired_exercise_name}
-              onChange={(value) => update("paired_exercise_name", value)}
+              value={data.exercise.paired_exercise_template_id}
+              onChange={choosePairedTemplate}
             />
           ) : (
             <p className="m-0 text-xs font-bold text-[#ff8391]">Crea otro ejercicio en el banco para combinarlo.</p>
@@ -222,6 +234,7 @@ export default function ExerciseForm({ defaultDay = 1, exercise, exerciseTemplat
             <input className={inputClass} min="1" type="number" value={data.exercise.drop_sets_count} onChange={(event) => update("drop_sets_count", event.target.value)} />
           </label>
         )}
+        {needsPairedExercise && <ExerciseImage name={data.exercise.paired_exercise_name} src={pairedTemplate?.image_url || exercise?.paired_image_url} />}
         {data.exercise.set_type !== "standard" && (
           <textarea className={`${inputClass} min-h-16`} maxLength="500" placeholder="Detalles de la tecnica: sin descanso, bajar 20%, etc." value={data.exercise.technique_notes} onChange={(event) => update("technique_notes", event.target.value)} />
         )}

@@ -18,7 +18,7 @@ module Trainer
     end
 
     def show
-      workout = trainer_workouts.includes(exercise_results: :exercise).find(params[:id])
+      workout = trainer_workouts.includes(exercise_results: { exercise: [ :exercise_template, :paired_exercise_template ] }).find(params[:id])
       render inertia: {
         user: user_json,
         workout: workout_summary(workout).merge(
@@ -30,6 +30,8 @@ module Trainer
               ],
             ).merge(
               exercise_name: result.exercise.name,
+              image_url: result.exercise.image_url,
+              paired_image_url: result.exercise.paired_image_url,
               exercise_set_type: result.exercise.set_type,
               exercise_set_type_name: result.exercise.set_type_name,
               paired_exercise_name: result.exercise.paired_exercise_name,

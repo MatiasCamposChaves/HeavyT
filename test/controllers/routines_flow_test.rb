@@ -93,6 +93,60 @@ class RoutinesFlowTest < ActionDispatch::IntegrationTest
     assert_equal "Superserie", exercise.set_type_name
   end
 
+  test "catalog references preserve both images through assigned routines and workouts" do
+    ExerciseCatalog.install!
+    main = ExerciseTemplate.find_by!(catalog_key: "pecho-press-banca-con-barra")
+    paired = ExerciseTemplate.find_by!(catalog_key: "pecho-aperturas-con-mancuernas")
+    routine = @trainer.trainer_profile.routines.create!(name: "Catalogo", status: "active")
+    sign_in(@trainer)
+    post trainer_routine_exercises_path(routine), params: {
+      exercise: { exercise_template_id: main.id, paired_exercise_template_id: paired.id,
+        name: "Nombre incorrecto", sets: 3, repetitions: 12, set_type: "bi_set", day_of_week: 1 }
+    }
+    assert_redirected_to trainer_routine_path(routine)
+    exercise = routine.exercises.last
+    assert_equal main.name, exercise.name
+    assert_equal paired.name, exercise.paired_exercise_name
+    assert_equal main.image_path, exercise.image_url
+    assert_equal paired.image_path, exercise.paired_image_url
+    get trainer_routine_path(routine)
+    assert_equal main.image_path, inertia_props.fetch("routine").fetch("exercises").first.fetch("image_url")
+
+    routine.routine_assignments.create!(client_profile: @client.client_profile, assigned_at: Time.current, expires_on: 2.weeks.from_now)
+    delete logout_path
+    sign_in(@client)
+    get client_routine_path(routine)
+    assert_equal paired.image_path, inertia_props.fetch("routine").fetch("exercises").first.fetch("paired_image_url")
+    post client_routine_workout_sessions_path(routine), params: { day_of_week: 1 }
+    follow_redirect!
+    result = inertia_props.fetch("workout").fetch("results").first.fetch("exercise")
+    assert_equal main.image_path, result.fetch("image_url")
+    assert_equal paired.image_path, result.fetch("paired_image_url")
+  end
+
+  test "trainer cannot use another trainers template in either exercise slot" do
+    routine = @trainer.trainer_profile.routines.create!(name: "Catalogo privado")
+    template = create_user("trainer").trainer_profile.exercise_templates.create!(name: "Privado", muscle_group: "Pecho")
+    sign_in(@trainer)
+    [ :exercise_template_id, :paired_exercise_template_id ].each do |field|
+      assert_no_difference("Exercise.count") do
+        post trainer_routine_exercises_path(routine), params: {
+          exercise: { field => template.id, name: "Privado", sets: 3, repetitions: 10 }
+        }
+      end
+      assert_response :not_found
+    end
+  end
+
+  test "deleting a personal template keeps existing routine exercises" do
+    routine = @trainer.trainer_profile.routines.create!(name: "Personal")
+    template = @trainer.trainer_profile.exercise_templates.create!(name: "Propio", muscle_group: "Pecho")
+    exercise = routine.exercises.create!(exercise_template: template, name: template.name, sets: 3, repetitions: 10, position: 1)
+    template.destroy!
+    assert_nil exercise.reload.exercise_template_id
+    assert_equal "Propio", exercise.name
+  end
+
   test "trainer reorders exercises and positions stay consecutive" do
     routine = @trainer.trainer_profile.routines.create!(name: "Ordenada")
     first = routine.exercises.create!(name: "Primero", sets: 3, repetitions: 10, position: 1)

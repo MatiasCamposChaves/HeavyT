@@ -13,6 +13,8 @@ class Exercise < ApplicationRecord
   }.freeze
 
   belongs_to :routine, inverse_of: :exercises
+  belongs_to :exercise_template, optional: true
+  belongs_to :paired_exercise_template, class_name: "ExerciseTemplate", optional: true
   has_many :exercise_results, dependent: :restrict_with_error
 
   before_validation :normalize_training_technique
@@ -36,6 +38,14 @@ class Exercise < ApplicationRecord
     DAYS[day_of_week]
   end
 
+  def image_url
+    exercise_template&.image_path
+  end
+
+  def paired_image_url
+    paired_exercise_template&.image_path
+  end
+
   def set_type_name
     SET_TYPES[set_type]
   end
@@ -53,6 +63,7 @@ class Exercise < ApplicationRecord
   def normalize_training_technique
     self.set_type = "standard" if set_type.blank?
     self.paired_exercise_name = nil unless paired_set?
+    self.paired_exercise_template = nil unless paired_set?
     self.drop_sets_count = nil unless drop_set?
     self.technique_notes = nil if technique_notes.blank?
   end

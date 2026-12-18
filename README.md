@@ -18,6 +18,7 @@ HeavyT es una aplicación web para entrenadores personales que centraliza la ges
 - Visualización de clientes vinculados.
 - CRUD de rutinas y ejercicios.
 - Banco reutilizable de ejercicios.
+- Catálogo permanente de 90 ejercicios con imágenes propias de HeavyT, compartido entre entrenadores.
 - Organización de ejercicios por día de la semana y cambio de orden.
 - Asignación de rutinas por semanas con fecha de vencimiento.
 - Historial de entrenamientos de cada cliente.
@@ -90,17 +91,26 @@ HeavyT es una aplicación web para entrenadores personales que centraliza la ges
 
 6. Abre `http://127.0.0.1:3000`.
 
-## Usuarios de demostración
+## Catálogo de ejercicios
 
-Los usuarios creados por `bin/rails db:seed` utilizan la contraseña `password123`.
+Las imágenes optimizadas se incluyen en `public/exercise-catalog` y su relación con los 90 ejercicios se guarda en `db/exercise_catalog.json`. No dependen de la carpeta del escritorio ni de servicios externos.
 
-| Rol | Correo |
-| --- | --- |
-| Administrador | `admin@heavyt.local` |
-| Entrenador | `entrenador@heavyt.local` |
-| Cliente | `cliente@heavyt.local` |
+En una base existente, después de ejecutar las migraciones, instala el catálogo sin crear usuarios de demostración:
 
-Estas credenciales son exclusivamente para desarrollo y demostración; no deben utilizarse en producción.
+```bash
+bin/rails db:migrate
+bin/rails exercise_catalog:install
+```
+
+La instalación es idempotente. `db:seed` también instala el catálogo. Los registros permanentes no se pueden editar o eliminar desde el banco; cada entrenador conserva sus ejercicios propios. Las rutinas guardan la referencia al ejercicio principal y al combinado para mostrar sus imágenes a los clientes.
+
+Las dos variantes de prensa son Prensa 45° y Prensa horizontal. Los grupos Hombro, Core, Isquiosurales y Pantorrilla se integran en los grupos existentes Hombros, Abdomen / core, Isquiotibiales y Pantorrillas.
+
+## Administrador inicial
+
+`bin/rails db:seed` instala el catálogo y crea o conserva un único administrador inicial: `matiascampos974@gmail.com`. No genera cuentas de demostración de entrenadores o clientes.
+
+En una base nueva, configura `HEAVYT_ADMIN_PASSWORD` antes de ejecutar los seeds. Puedes personalizar el correo, nombre y teléfono con `HEAVYT_ADMIN_EMAIL`, `HEAVYT_ADMIN_NAME` y `HEAVYT_ADMIN_PHONE`. Las contraseñas no se guardan en el código. Si la cuenta ya existe y no se proporciona una contraseña, conserva la actual.
 
 ## Calidad y seguridad
 

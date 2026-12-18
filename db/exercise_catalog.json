@@ -1,0 +1,542 @@
+[
+  {
+    "catalog_key": "pecho-press-banca-con-barra",
+    "name": "Press banca con barra",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-press-banca-con-barra.webp"
+  },
+  {
+    "catalog_key": "pecho-press-inclinado-con-barra",
+    "name": "Press inclinado con barra",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-press-inclinado-con-barra.webp"
+  },
+  {
+    "catalog_key": "pecho-press-banca-con-mancuernas",
+    "name": "Press banca con mancuernas",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-press-banca-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "pecho-press-inclinado-con-mancuernas",
+    "name": "Press inclinado con mancuernas",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-press-inclinado-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "pecho-press-pecho-en-maquina",
+    "name": "Press pecho en máquina",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-press-pecho-en-maquina.webp"
+  },
+  {
+    "catalog_key": "pecho-press-inclinado-en-maquina",
+    "name": "Press inclinado en máquina",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-press-inclinado-en-maquina.webp"
+  },
+  {
+    "catalog_key": "pecho-aperturas-con-mancuernas",
+    "name": "Aperturas con mancuernas",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-aperturas-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "pecho-pec-deck",
+    "name": "Pec Deck",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-pec-deck.webp"
+  },
+  {
+    "catalog_key": "pecho-cruce-de-poleas-alto",
+    "name": "Cruce de poleas alto",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-cruce-de-poleas-alto.webp"
+  },
+  {
+    "catalog_key": "pecho-cruce-de-poleas-medio",
+    "name": "Cruce de poleas medio",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-cruce-de-poleas-medio.webp"
+  },
+  {
+    "catalog_key": "pecho-cruce-de-poleas-bajo",
+    "name": "Cruce de poleas bajo",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-cruce-de-poleas-bajo.webp"
+  },
+  {
+    "catalog_key": "pecho-fondos-para-pecho",
+    "name": "Fondos para pecho",
+    "muscle_group": "Pecho",
+    "image_path": "/exercise-catalog/pecho-fondos-para-pecho.webp"
+  },
+  {
+    "catalog_key": "espalda-dominadas-pronas",
+    "name": "Dominadas pronas",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-dominadas-pronas.webp"
+  },
+  {
+    "catalog_key": "espalda-dominadas-asistidas",
+    "name": "Dominadas asistidas",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-dominadas-asistidas.webp"
+  },
+  {
+    "catalog_key": "espalda-jalon-al-pecho",
+    "name": "Jalón al pecho",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-jalon-al-pecho.webp"
+  },
+  {
+    "catalog_key": "espalda-jalon-unilateral",
+    "name": "Jalón unilateral",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-jalon-unilateral.webp"
+  },
+  {
+    "catalog_key": "espalda-remo-con-barra",
+    "name": "Remo con barra",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-remo-con-barra.webp"
+  },
+  {
+    "catalog_key": "espalda-remo-con-mancuerna",
+    "name": "Remo con mancuerna",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-remo-con-mancuerna.webp"
+  },
+  {
+    "catalog_key": "espalda-remo-sentado-en-polea",
+    "name": "Remo sentado en polea",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-remo-sentado-en-polea.webp"
+  },
+  {
+    "catalog_key": "espalda-remo-unilateral-en-polea",
+    "name": "Remo unilateral en polea",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-remo-unilateral-en-polea.webp"
+  },
+  {
+    "catalog_key": "espalda-remo-en-maquina",
+    "name": "Remo en máquina",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-remo-en-maquina.webp"
+  },
+  {
+    "catalog_key": "espalda-remo-pecho-apoyado",
+    "name": "Remo pecho apoyado",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-remo-pecho-apoyado.webp"
+  },
+  {
+    "catalog_key": "espalda-pullover-en-polea",
+    "name": "Pullover en polea",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-pullover-en-polea.webp"
+  },
+  {
+    "catalog_key": "espalda-remo-t",
+    "name": "Remo T",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-remo-t.webp"
+  },
+  {
+    "catalog_key": "espalda-jalon-cerrado",
+    "name": "Jalón cerrado",
+    "muscle_group": "Espalda",
+    "image_path": "/exercise-catalog/espalda-jalon-cerrado.webp"
+  },
+  {
+    "catalog_key": "hombro-press-militar-con-barra",
+    "name": "Press militar con barra",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-press-militar-con-barra.webp"
+  },
+  {
+    "catalog_key": "hombro-press-militar-con-mancuernas",
+    "name": "Press militar con mancuernas",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-press-militar-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "hombro-press-de-hombros-en-maquina",
+    "name": "Press de hombros en máquina",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-press-de-hombros-en-maquina.webp"
+  },
+  {
+    "catalog_key": "hombro-press-arnold",
+    "name": "Press Arnold",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-press-arnold.webp"
+  },
+  {
+    "catalog_key": "hombro-elevaciones-laterales-con-mancuernas",
+    "name": "Elevaciones laterales con mancuernas",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-elevaciones-laterales-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "hombro-elevaciones-laterales-en-polea",
+    "name": "Elevaciones laterales en polea",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-elevaciones-laterales-en-polea.webp"
+  },
+  {
+    "catalog_key": "hombro-pajaros-con-mancuernas",
+    "name": "Pájaros con mancuernas",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-pajaros-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "hombro-pec-deck-invertido",
+    "name": "Pec deck invertido",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-pec-deck-invertido.webp"
+  },
+  {
+    "catalog_key": "hombro-face-pull",
+    "name": "Face Pull",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-face-pull.webp"
+  },
+  {
+    "catalog_key": "hombro-elevacion-frontal-con-mancuernas",
+    "name": "Elevación frontal con mancuernas",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-elevacion-frontal-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "hombro-elevacion-frontal-en-polea",
+    "name": "Elevación frontal en polea",
+    "muscle_group": "Hombros",
+    "image_path": "/exercise-catalog/hombro-elevacion-frontal-en-polea.webp"
+  },
+  {
+    "catalog_key": "biceps-curl-con-barra",
+    "name": "Curl con barra",
+    "muscle_group": "Bíceps",
+    "image_path": "/exercise-catalog/biceps-curl-con-barra.webp"
+  },
+  {
+    "catalog_key": "biceps-curl-con-barra-ez",
+    "name": "Curl con barra EZ",
+    "muscle_group": "Bíceps",
+    "image_path": "/exercise-catalog/biceps-curl-con-barra-ez.webp"
+  },
+  {
+    "catalog_key": "biceps-curl-con-mancuernas",
+    "name": "Curl con mancuernas",
+    "muscle_group": "Bíceps",
+    "image_path": "/exercise-catalog/biceps-curl-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "biceps-curl-martillo",
+    "name": "Curl martillo",
+    "muscle_group": "Bíceps",
+    "image_path": "/exercise-catalog/biceps-curl-martillo.webp"
+  },
+  {
+    "catalog_key": "biceps-curl-inclinado-con-mancuernas",
+    "name": "Curl inclinado con mancuernas",
+    "muscle_group": "Bíceps",
+    "image_path": "/exercise-catalog/biceps-curl-inclinado-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "biceps-curl-predicador",
+    "name": "Curl predicador",
+    "muscle_group": "Bíceps",
+    "image_path": "/exercise-catalog/biceps-curl-predicador.webp"
+  },
+  {
+    "catalog_key": "biceps-curl-predicador-en-maquina",
+    "name": "Curl predicador en máquina",
+    "muscle_group": "Bíceps",
+    "image_path": "/exercise-catalog/biceps-curl-predicador-en-maquina.webp"
+  },
+  {
+    "catalog_key": "biceps-curl-en-polea-baja",
+    "name": "Curl en polea baja",
+    "muscle_group": "Bíceps",
+    "image_path": "/exercise-catalog/biceps-curl-en-polea-baja.webp"
+  },
+  {
+    "catalog_key": "biceps-curl-bayesian",
+    "name": "Curl Bayesian",
+    "muscle_group": "Bíceps",
+    "image_path": "/exercise-catalog/biceps-curl-bayesian.webp"
+  },
+  {
+    "catalog_key": "triceps-press-cerrado",
+    "name": "Press cerrado",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-press-cerrado.webp"
+  },
+  {
+    "catalog_key": "triceps-fondos-en-paralelas",
+    "name": "Fondos en paralelas",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-fondos-en-paralelas.webp"
+  },
+  {
+    "catalog_key": "triceps-extension-de-triceps-en-polea",
+    "name": "Extensión de tríceps en polea",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-extension-de-triceps-en-polea.webp"
+  },
+  {
+    "catalog_key": "triceps-extension-con-cuerda",
+    "name": "Extensión con cuerda",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-extension-con-cuerda.webp"
+  },
+  {
+    "catalog_key": "triceps-extension-unilateral-en-polea",
+    "name": "Extensión unilateral en polea",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-extension-unilateral-en-polea.webp"
+  },
+  {
+    "catalog_key": "triceps-extension-por-encima-de-la-cabeza-con-cuerda",
+    "name": "Extensión por encima de la cabeza con cuerda",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-extension-por-encima-de-la-cabeza-con-cuerda.webp"
+  },
+  {
+    "catalog_key": "triceps-extension-por-encima-de-la-cabeza-con-mancuerna",
+    "name": "Extensión por encima de la cabeza con mancuerna",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-extension-por-encima-de-la-cabeza-con-mancuerna.webp"
+  },
+  {
+    "catalog_key": "triceps-press-frances-con-barra-ez",
+    "name": "Press francés con barra EZ",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-press-frances-con-barra-ez.webp"
+  },
+  {
+    "catalog_key": "triceps-press-frances-con-mancuernas",
+    "name": "Press francés con mancuernas",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-press-frances-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "triceps-extension-de-triceps-en-maquina",
+    "name": "Extensión de tríceps en máquina",
+    "muscle_group": "Tríceps",
+    "image_path": "/exercise-catalog/triceps-extension-de-triceps-en-maquina.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-extension-de-rodilla",
+    "name": "Extensión de rodilla",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-extension-de-rodilla.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-sentadilla-libre",
+    "name": "Sentadilla libre",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-sentadilla-libre.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-sentadilla-hack",
+    "name": "Sentadilla Hack",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-sentadilla-hack.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-sentadilla-pendulo",
+    "name": "Sentadilla Péndulo",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-sentadilla-pendulo.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-prensa-45",
+    "name": "Prensa 45°",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-prensa-45.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-prensa-horizontal",
+    "name": "Prensa horizontal",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-prensa-horizontal.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-sentadilla-en-smith",
+    "name": "Sentadilla en Smith",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-sentadilla-en-smith.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-sentadilla-goblet-con-mancuerna",
+    "name": "Sentadilla goblet con mancuerna",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-sentadilla-goblet-con-mancuerna.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-sentadilla-bulgara",
+    "name": "Sentadilla búlgara",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-sentadilla-bulgara.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-zancadas",
+    "name": "Zancadas",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-zancadas.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-step-up",
+    "name": "Step Up",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-step-up.webp"
+  },
+  {
+    "catalog_key": "cuadriceps-sissy-squat",
+    "name": "Sissy Squat",
+    "muscle_group": "Cuádriceps",
+    "image_path": "/exercise-catalog/cuadriceps-sissy-squat.webp"
+  },
+  {
+    "catalog_key": "gluteos-hip-thrust-con-barra",
+    "name": "Hip Thrust con barra",
+    "muscle_group": "Glúteos",
+    "image_path": "/exercise-catalog/gluteos-hip-thrust-con-barra.webp"
+  },
+  {
+    "catalog_key": "gluteos-hip-thrust-en-maquina",
+    "name": "Hip Thrust en máquina",
+    "muscle_group": "Glúteos",
+    "image_path": "/exercise-catalog/gluteos-hip-thrust-en-maquina.webp"
+  },
+  {
+    "catalog_key": "gluteos-glute-bridge",
+    "name": "Glute Bridge",
+    "muscle_group": "Glúteos",
+    "image_path": "/exercise-catalog/gluteos-glute-bridge.webp"
+  },
+  {
+    "catalog_key": "gluteos-patada-de-gluteo-en-polea",
+    "name": "Patada de glúteo en polea",
+    "muscle_group": "Glúteos",
+    "image_path": "/exercise-catalog/gluteos-patada-de-gluteo-en-polea.webp"
+  },
+  {
+    "catalog_key": "gluteos-abduccion-de-cadera-en-maquina",
+    "name": "Abducción de cadera en máquina",
+    "muscle_group": "Glúteos",
+    "image_path": "/exercise-catalog/gluteos-abduccion-de-cadera-en-maquina.webp"
+  },
+  {
+    "catalog_key": "gluteos-abduccion-en-polea",
+    "name": "Abducción en polea",
+    "muscle_group": "Glúteos",
+    "image_path": "/exercise-catalog/gluteos-abduccion-en-polea.webp"
+  },
+  {
+    "catalog_key": "isquiosurales-curl-femoral-acostado",
+    "name": "Curl femoral acostado",
+    "muscle_group": "Isquiotibiales",
+    "image_path": "/exercise-catalog/isquiosurales-curl-femoral-acostado.webp"
+  },
+  {
+    "catalog_key": "isquiosurales-curl-femoral-sentado",
+    "name": "Curl femoral sentado",
+    "muscle_group": "Isquiotibiales",
+    "image_path": "/exercise-catalog/isquiosurales-curl-femoral-sentado.webp"
+  },
+  {
+    "catalog_key": "isquiosurales-peso-muerto-rumano-con-barra",
+    "name": "Peso muerto rumano con barra",
+    "muscle_group": "Isquiotibiales",
+    "image_path": "/exercise-catalog/isquiosurales-peso-muerto-rumano-con-barra.webp"
+  },
+  {
+    "catalog_key": "isquiosurales-peso-muerto-rumano-con-mancuernas",
+    "name": "Peso muerto rumano con mancuernas",
+    "muscle_group": "Isquiotibiales",
+    "image_path": "/exercise-catalog/isquiosurales-peso-muerto-rumano-con-mancuernas.webp"
+  },
+  {
+    "catalog_key": "isquiosurales-buenos-dias",
+    "name": "Buenos días",
+    "muscle_group": "Isquiotibiales",
+    "image_path": "/exercise-catalog/isquiosurales-buenos-dias.webp"
+  },
+  {
+    "catalog_key": "isquiosurales-peso-muerto-sumo",
+    "name": "Peso muerto sumo",
+    "muscle_group": "Isquiotibiales",
+    "image_path": "/exercise-catalog/isquiosurales-peso-muerto-sumo.webp"
+  },
+  {
+    "catalog_key": "pantorrilla-elevacion-de-talones-de-pie",
+    "name": "Elevación de talones de pie",
+    "muscle_group": "Pantorrillas",
+    "image_path": "/exercise-catalog/pantorrilla-elevacion-de-talones-de-pie.webp"
+  },
+  {
+    "catalog_key": "pantorrilla-elevacion-de-talones-sentado",
+    "name": "Elevación de talones sentado",
+    "muscle_group": "Pantorrillas",
+    "image_path": "/exercise-catalog/pantorrilla-elevacion-de-talones-sentado.webp"
+  },
+  {
+    "catalog_key": "core-crunch-en-maquina",
+    "name": "Crunch en máquina",
+    "muscle_group": "Abdomen / core",
+    "image_path": "/exercise-catalog/core-crunch-en-maquina.webp"
+  },
+  {
+    "catalog_key": "core-crunch-en-polea",
+    "name": "Crunch en polea",
+    "muscle_group": "Abdomen / core",
+    "image_path": "/exercise-catalog/core-crunch-en-polea.webp"
+  },
+  {
+    "catalog_key": "core-crunch-con-peso",
+    "name": "Crunch con peso",
+    "muscle_group": "Abdomen / core",
+    "image_path": "/exercise-catalog/core-crunch-con-peso.webp"
+  },
+  {
+    "catalog_key": "core-elevacion-de-piernas",
+    "name": "Elevación de piernas",
+    "muscle_group": "Abdomen / core",
+    "image_path": "/exercise-catalog/core-elevacion-de-piernas.webp"
+  },
+  {
+    "catalog_key": "core-elevacion-de-rodillas",
+    "name": "Elevación de rodillas",
+    "muscle_group": "Abdomen / core",
+    "image_path": "/exercise-catalog/core-elevacion-de-rodillas.webp"
+  },
+  {
+    "catalog_key": "core-plancha",
+    "name": "Plancha",
+    "muscle_group": "Abdomen / core",
+    "image_path": "/exercise-catalog/core-plancha.webp"
+  },
+  {
+    "catalog_key": "core-plancha-lateral",
+    "name": "Plancha lateral",
+    "muscle_group": "Abdomen / core",
+    "image_path": "/exercise-catalog/core-plancha-lateral.webp"
+  },
+  {
+    "catalog_key": "core-pallof-press",
+    "name": "Pallof Press",
+    "muscle_group": "Abdomen / core",
+    "image_path": "/exercise-catalog/core-pallof-press.webp"
+  },
+  {
+    "catalog_key": "core-dead-bug",
+    "name": "Dead Bug",
+    "muscle_group": "Abdomen / core",
+    "image_path": "/exercise-catalog/core-dead-bug.webp"
+  }
+]

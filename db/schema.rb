@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_03_001000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -43,24 +43,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_03_001000) do
   end
 
   create_table "exercise_templates", force: :cascade do |t|
+    t.string "catalog_key"
     t.datetime "created_at", null: false
     t.string "equipment"
+    t.string "image_path"
     t.string "muscle_group", null: false
     t.string "name", null: false
     t.text "notes"
-    t.bigint "trainer_profile_id", null: false
+    t.bigint "trainer_profile_id"
     t.datetime "updated_at", null: false
+    t.index ["catalog_key"], name: "index_exercise_templates_on_catalog_key", unique: true
     t.index ["trainer_profile_id", "name"], name: "index_exercise_templates_on_trainer_profile_id_and_name"
     t.index ["trainer_profile_id"], name: "index_exercise_templates_on_trainer_profile_id"
+    t.check_constraint "trainer_profile_id IS NULL AND catalog_key IS NOT NULL AND image_path IS NOT NULL OR trainer_profile_id IS NOT NULL AND catalog_key IS NULL AND image_path IS NULL", name: "exercise_template_ownership"
   end
 
   create_table "exercises", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "day_of_week", default: 1, null: false
     t.integer "drop_sets_count"
+    t.bigint "exercise_template_id"
     t.string "name", null: false
     t.text "notes"
     t.string "paired_exercise_name"
+    t.bigint "paired_exercise_template_id"
     t.integer "position", default: 1, null: false
     t.integer "repetitions", null: false
     t.integer "rest_seconds"
@@ -70,6 +76,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_03_001000) do
     t.decimal "suggested_weight_lb", precision: 7, scale: 2
     t.text "technique_notes"
     t.datetime "updated_at", null: false
+    t.index ["exercise_template_id"], name: "index_exercises_on_exercise_template_id"
+    t.index ["paired_exercise_template_id"], name: "index_exercises_on_paired_exercise_template_id"
     t.index ["routine_id", "day_of_week", "position"], name: "index_exercises_on_routine_day_and_position"
     t.index ["routine_id", "position"], name: "index_exercises_on_routine_id_and_position"
     t.index ["routine_id"], name: "index_exercises_on_routine_id"
@@ -153,6 +161,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_03_001000) do
   add_foreign_key "exercise_results", "exercises"
   add_foreign_key "exercise_results", "workout_sessions"
   add_foreign_key "exercise_templates", "trainer_profiles"
+  add_foreign_key "exercises", "exercise_templates", column: "paired_exercise_template_id", on_delete: :nullify
+  add_foreign_key "exercises", "exercise_templates", on_delete: :nullify
   add_foreign_key "exercises", "routines"
   add_foreign_key "routine_assignments", "client_profiles"
   add_foreign_key "routine_assignments", "routines"

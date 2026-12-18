@@ -3,6 +3,7 @@ import { useState } from "react"
 
 import CustomSelect from "../../dashboard/CustomSelect"
 import DashboardShell, { card, primaryButton } from "../../dashboard/DashboardShell"
+import ExerciseImage from "../../shared/ExerciseImage"
 
 const inputClass = "box-border h-11 w-full rounded-lg border border-[#3b4049] bg-[#171a20] px-3 text-white accent-[#e5253b] outline-none focus:border-[#e5253b] focus:ring-2 focus:ring-[#e5253b]/25"
 const labelClass = "grid gap-2 text-xs font-bold uppercase text-[#aeb2ba]"
@@ -93,12 +94,13 @@ function TemplateCard({ muscleGroups = [], template }) {
           <h3 className="m-0 break-words text-base font-extrabold">{template.name}</h3>
           <p className="mb-0 mt-1 text-sm font-bold text-[#ff6476]">{template.muscle_group}</p>
         </div>
-        <div className="flex gap-3">
+        {template.permanent ? <span className="shrink-0 text-xs font-bold text-[#aeb2ba]">Catálogo HeavyT</span> : <div className="flex gap-3">
           <button className="cursor-pointer border-0 bg-transparent p-0 text-sm font-extrabold text-white hover:text-[#ff6476]" type="button" onClick={() => setEditing(true)}>Editar</button>
           <Link className="text-sm font-extrabold text-[#ff6476] no-underline hover:text-white" href={`/trainer/exercise_templates/${template.id}`} method="delete" as="button">Eliminar</Link>
-        </div>
+        </div>}
       </div>
 
+      {template.image_url && <div className="mt-3"><ExerciseImage name={template.name} src={template.image_url} /></div>}
       {template.equipment && <p className="mb-0 mt-3 text-sm text-[#c8cbd2]">Equipo: {template.equipment}</p>}
       {template.notes && <p className="mb-0 mt-3 whitespace-pre-wrap break-words text-sm leading-6 text-[#aeb2ba]">{template.notes}</p>}
     </article>
@@ -135,6 +137,14 @@ function GroupedInventory({ exerciseTemplates = [], muscleGroups = [] }) {
 }
 
 export default function ExerciseTemplateIndex({ exercise_templates = [], errors = {}, muscle_groups = [], user }) {
+  const [source, setSource] = useState("all")
+  const [query, setQuery] = useState("")
+  const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  const filteredTemplates = exercise_templates.filter((template) => (
+    (source === "all" || (source === "catalog" ? template.permanent : !template.permanent)) &&
+    normalize(`${template.name} ${template.muscle_group} ${template.equipment || ""}`).includes(normalize(query.trim()))
+  ))
+
   return (
     <DashboardShell user={user}>
       <Head title="Banco de ejercicios" />
@@ -142,7 +152,7 @@ export default function ExerciseTemplateIndex({ exercise_templates = [], errors 
       <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <h1 className="m-0 text-xl font-extrabold uppercase">Banco de ejercicios</h1>
-          <p className="mb-0 mt-2 text-sm leading-6 text-[#c8cbd2]">Crea ejercicios una vez, modificalos y reutilizalos al armar rutinas.</p>
+          <p className="mb-0 mt-2 text-sm leading-6 text-[#c8cbd2]">Catálogo HeavyT y ejercicios propios.</p>
         </div>
         <Link className="text-sm font-bold text-[#e5253b]" href="/trainer/routines">Volver a rutinas</Link>
       </div>
@@ -153,10 +163,14 @@ export default function ExerciseTemplateIndex({ exercise_templates = [], errors 
           <TemplateForm errors={errors} muscleGroups={muscle_groups} />
         </section>
 
-        <section className={card}>
+        <section className={`${card} min-w-0`}>
           <h2 className="mb-1 font-extrabold uppercase">Inventario</h2>
-          <p className="mb-3 mt-0 text-sm text-[#aeb2ba]">{exercise_templates.length} ejercicios guardados</p>
-          <GroupedInventory exerciseTemplates={exercise_templates} muscleGroups={muscle_groups} />
+          <p className="mb-3 mt-0 text-sm text-[#aeb2ba]">{filteredTemplates.length} {filteredTemplates.length === 1 ? "ejercicio" : "ejercicios"}</p>
+          <div aria-label="Origen de ejercicios" className="mb-3 flex flex-wrap gap-1" role="group">
+            {[{ value: "all", label: "Todos" }, { value: "catalog", label: "Catálogo HeavyT" }, { value: "own", label: "Mis ejercicios" }].map((option) => <button aria-pressed={source === option.value} className={`min-h-11 rounded-md px-3 py-2 text-sm font-bold ${source === option.value ? "bg-[#e5253b] text-white" : "bg-[#171a20] text-[#c8cbd2]"}`} key={option.value} onClick={() => setSource(option.value)} type="button">{option.label}</button>)}
+          </div>
+          <input aria-label="Buscar ejercicios" className={`${inputClass} mb-3`} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar ejercicio" type="search" value={query} />
+          {filteredTemplates.length ? <GroupedInventory exerciseTemplates={filteredTemplates} muscleGroups={muscle_groups} /> : <p className="text-sm text-[#aeb2ba]">No hay ejercicios para esta búsqueda.</p>}
         </section>
       </div>
     </DashboardShell>

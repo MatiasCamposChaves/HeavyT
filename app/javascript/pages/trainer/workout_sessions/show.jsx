@@ -2,6 +2,7 @@ import { Head, Link, useForm } from "@inertiajs/react"
 import { useEffect, useState } from "react"
 
 import DashboardShell, { card } from "../../dashboard/DashboardShell"
+import ExerciseImage from "../../shared/ExerciseImage"
 
 function TechniqueBadge({ result }) {
   if (!result.exercise_set_type || result.exercise_set_type === "standard") return null
@@ -22,6 +23,7 @@ function ResultDetails({ result }) {
   return <div className="mt-3 grid gap-3">
     <div className="rounded-lg border border-[#3b4049] bg-[#171a20]/60 p-3">
       <h3 className="m-0 mb-2 text-sm font-extrabold uppercase text-white">{result.exercise_name}</h3>
+      <ExerciseImage name={result.exercise_name} src={result.image_url} />
       <div className="grid grid-cols-3 gap-2 text-center text-xs">
         <div><strong className="block text-lg text-white">{result.completed_sets}</strong>Series</div>
         <div><strong className="block text-lg text-white">{result.actual_repetitions}</strong>Reps</div>
@@ -31,6 +33,7 @@ function ResultDetails({ result }) {
     {isPairedSet && (
       <div className="rounded-lg border border-[#3b4049] bg-[#171a20]/60 p-3">
         <h3 className="m-0 mb-2 text-sm font-extrabold uppercase text-white">{result.paired_exercise_name}</h3>
+        <ExerciseImage name={result.paired_exercise_name} src={result.paired_image_url} />
         <div className="grid grid-cols-2 gap-2 text-center text-xs">
           <div><strong className="block text-lg text-white">{result.paired_actual_repetitions}</strong>Reps</div>
           <div><strong className="block text-lg text-white">{result.paired_actual_weight_lb ?? 0}</strong>lb</div>

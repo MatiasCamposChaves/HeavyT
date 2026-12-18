@@ -2,6 +2,7 @@ import { Head, Link } from "@inertiajs/react"
 
 import DashboardShell, { card, primaryButton } from "../../dashboard/DashboardShell"
 import LinkifiedText from "../../shared/LinkifiedText"
+import ExerciseImage from "../../shared/ExerciseImage"
 
 const dayOptions = [
   { value: 1, label: "Lunes" }, { value: 2, label: "Martes" }, { value: 3, label: "Miércoles" },
@@ -42,6 +43,10 @@ export default function ClientRoutineShow({ routine, user }) {
               <strong className="whitespace-nowrap text-[#e5253b]">{exercise.sets} × {exercise.repetitions}</strong>
             </div>
             <TechniqueBadge exercise={exercise} />
+            <div className="mb-3 grid gap-3 sm:grid-cols-2">
+              <ExerciseImage name={exercise.name} src={exercise.image_url} />
+              <ExerciseImage name={exercise.paired_exercise_name} src={exercise.paired_image_url} />
+            </div>
             <div className="grid grid-cols-1 gap-2 text-xs text-[#c8cbd2] min-[360px]:grid-cols-2">
               <span>Descanso: {exercise.rest_seconds ?? 0} seg</span>
               {exercise.suggested_weight_lb && <span>Peso sugerido: {exercise.suggested_weight_lb} lb</span>}

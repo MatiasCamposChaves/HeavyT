@@ -51,7 +51,7 @@ module Client
     end
 
     def set_workout
-      @workout = @profile.workout_sessions.includes(exercise_results: :exercise).find(params[:id])
+      @workout = @profile.workout_sessions.includes(exercise_results: { exercise: [ :exercise_template, :paired_exercise_template ] }).find(params[:id])
     end
 
     def user_json
@@ -80,7 +80,7 @@ module Client
                 :id, :name, :sets, :repetitions, :suggested_weight_lb, :position,
                 :set_type, :paired_exercise_name, :drop_sets_count, :technique_notes
               ],
-              methods: [ :set_type_name ],
+              methods: [ :set_type_name, :image_url, :paired_image_url ],
             ),
           )
         end,

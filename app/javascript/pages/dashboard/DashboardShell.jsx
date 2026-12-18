@@ -92,7 +92,7 @@ export default function DashboardShell({ children, user }) {
             <p className="mt-1 break-words text-sm font-semibold">{user.full_name}</p>
             <div className="mt-2 flex justify-end gap-2">
               {notificationsAction && <Link aria-label="Notificaciones" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e5253b] text-white transition hover:bg-[#c91f33]" href={notificationsAction.href}><i className="bi bi-bell" /></Link>}
-              {user.role !== "admin" && <HelpPopover />}
+              <HelpPopover />
               <LogoutButton compact />
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function DashboardShell({ children, user }) {
             <p className="mb-0 mt-1 text-sm text-[#aeb2ba]">{roleNames[user.role]} - {user.full_name}</p>
           </div>
           <div className="flex items-center gap-3">
-            {user.role !== "admin" && <HelpPopover />}
+            <HelpPopover />
             <LogoutButton />
           </div>
         </header>

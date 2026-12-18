@@ -30,15 +30,13 @@ module Trainer
     def show
       clients = @profile.client_profiles.joins(:user).includes(:user).order("users.full_name")
       assignments = @routine.routine_assignments.index_by(&:client_profile_id)
-      exercise_templates = @profile.exercise_templates.order(:name)
+      exercise_templates = ExerciseTemplate.available_to(@profile).order(:name)
 
       render inertia: {
         user: user_json,
         routine: routine_detail(@routine),
         muscle_groups: ExerciseTemplate::MUSCLE_GROUPS,
-        exercise_templates: exercise_templates.as_json(
-          only: [ :id, :name, :muscle_group, :equipment, :notes ],
-        ),
+        exercise_templates: exercise_templates.map(&:library_json),
         clients: clients.map do |client|
           client.user.as_json(only: [ :id, :full_name, :email ]).merge(
             client_profile_id: client.id,
@@ -93,7 +91,7 @@ module Trainer
 
     def routine_detail(routine)
       routine.as_json(only: [ :id, :name, :description, :goal, :status ]).merge(
-        exercises: routine.exercises.map { |exercise| exercise_json(exercise) },
+        exercises: routine.exercises.includes(:exercise_template, :paired_exercise_template).map { |exercise| exercise_json(exercise) },
       )
     end
 
@@ -101,9 +99,10 @@ module Trainer
       exercise.as_json(
         only: [
           :id, :name, :sets, :repetitions, :rest_seconds, :suggested_weight_lb, :notes, :position, :day_of_week,
-          :set_type, :paired_exercise_name, :drop_sets_count, :technique_notes
+          :set_type, :paired_exercise_name, :drop_sets_count, :technique_notes,
+          :exercise_template_id, :paired_exercise_template_id
         ],
-        methods: [ :set_type_name ],
+        methods: [ :set_type_name, :image_url, :paired_image_url ],
       )
     end
   end
