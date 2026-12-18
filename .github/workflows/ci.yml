@@ -6,6 +6,45 @@ on:
     branches: [ main ]
 
 jobs:
+  production_container:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: heavyt_production_smoke
+        ports:
+          - 5432:5432
+        options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=3
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build production image
+        run: docker build -t heavyt:ci .
+      - name: Boot production with isolated test data
+        run: |
+          docker run -d --name heavyt-smoke --network host \
+            -e DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/heavyt_production_smoke \
+            -e SECRET_KEY_BASE=ci-only-secret-key-base-that-is-never-used-in-real-production-0123456789 \
+            -e APP_HOST=127.0.0.1 -e MAIL_FROM=ci@example.com -e BREVO_API_KEY=fake-ci-key \
+            -e HEAVYT_ADMIN_EMAIL=admin@ci.example.com -e HEAVYT_ADMIN_PASSWORD=ci-only-password \
+            -e PORT=3100 heavyt:ci
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3100/up > /dev/null; then
+              curl --fail --silent http://127.0.0.1:3100/login | grep -q 'data-page="app"'
+              docker exec heavyt-smoke bundle exec rails runner 'raise "Invalid bootstrap" unless User.count == 1 && User.sole.admin? && ExerciseTemplate.count == 90'
+              docker exec heavyt-smoke ruby bin/backup-database
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs heavyt-smoke
+          exit 1
+      - name: Production logs
+        if: failure()
+        run: docker logs heavyt-smoke || true
+
   scan_ruby:
     runs-on: ubuntu-latest
 
@@ -117,6 +156,7 @@ jobs:
 
       - name: Run tests
         env:
+          PARALLEL_WORKERS: 1
           RAILS_ENV: test
           DATABASE_URL: postgres://postgres:postgres@localhost:5432
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}

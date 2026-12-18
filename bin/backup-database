@@ -1,0 +1,27 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "fileutils"
+require "time"
+require "tempfile"
+require "securerandom"
+require_relative "../config/boot"
+require "pg"
+
+abort "Configura DATABASE_URL con una conexión directa de PostgreSQL." if ENV["DATABASE_URL"].to_s.empty?
+directory = File.expand_path(ARGV.fetch(0, "tmp/backups"))
+FileUtils.mkdir_p(directory)
+File.chmod(0o700, directory) unless Gem.win_platform?
+destination = File.join(directory, "heavyt-#{Time.now.utc.strftime('%Y%m%dT%H%M%S')}-#{SecureRandom.hex(4)}.dump")
+
+# Parse with libpq, including TLS options, and keep credentials out of argv.
+connection_env = PG::Connection.conninfo_parse(ENV.fetch("DATABASE_URL"))
+  .select { |option| option[:envvar] && option[:val] }
+  .to_h { |option| [ option[:envvar], option[:val] ] }
+Tempfile.create([ ".heavyt-", ".dump" ], directory) do |temporary|
+  temporary.close
+  system(connection_env, "pg_dump", "--format=custom", "--no-owner", "--file", temporary.path, exception: true)
+  File.rename(temporary.path, destination)
+end
+File.chmod(0o600, destination) unless Gem.win_platform?
+puts "Respaldo creado en #{destination}. Guárdalo en un almacenamiento privado."

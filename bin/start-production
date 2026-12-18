@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+ENV["RAILS_ENV"] = "production"
+root = File.expand_path("..", __dir__)
+Dir.chdir(root) do
+  system("bundle", "exec", "rails", "db:migrate", exception: true)
+  system("bundle", "exec", "rails", "exercise_catalog:install", exception: true)
+  system("bundle", "exec", "rails", "runner", "script/bootstrap_admin.rb", exception: true)
+  exec("bundle", "exec", "rails", "server", "-b", "0.0.0.0", "-p", ENV.fetch("PORT", "3000"))
+end

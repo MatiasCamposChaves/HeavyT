@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: heavyt
+    runtime: ruby
+    plan: free
+    region: virginia
+    buildCommand: bash bin/render-build.sh
+    startCommand: ruby bin/start-production
+    healthCheckPath: /up
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: BUNDLE_WITHOUT
+        value: development:test
+      - key: NODE_VERSION
+        value: 24
+      - key: RAILS_MAX_THREADS
+        value: 3
+      - key: WEB_CONCURRENCY
+        value: 0
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_HOST
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: HEAVYT_ADMIN_EMAIL
+        value: matiascampos974@gmail.com
+      - key: HEAVYT_ADMIN_PASSWORD
+        sync: false

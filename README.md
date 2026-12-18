@@ -53,7 +53,7 @@ HeavyT es una aplicación web para entrenadores personales que centraliza la ges
 
 ## Requisitos
 
-- Ruby 4.0.3
+- Ruby 4.0.10
 - PostgreSQL
 - Node.js 24 y npm
 - Bundler
@@ -111,6 +111,10 @@ Las dos variantes de prensa son Prensa 45° y Prensa horizontal. Los grupos Homb
 `bin/rails db:seed` instala el catálogo y crea o conserva un único administrador inicial: `matiascampos974@gmail.com`. No genera cuentas de demostración de entrenadores o clientes.
 
 En una base nueva, configura `HEAVYT_ADMIN_PASSWORD` antes de ejecutar los seeds. Puedes personalizar el correo, nombre y teléfono con `HEAVYT_ADMIN_EMAIL`, `HEAVYT_ADMIN_NAME` y `HEAVYT_ADMIN_PHONE`. Las contraseñas no se guardan en el código. Si la cuenta ya existe y no se proporciona una contraseña, conserva la actual.
+
+## Despliegue piloto
+
+La preparación para Render Free + Neon Free + Brevo Free está en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Incluye los límites gratuitos, variables secretas, carga inicial, respaldos y comprobaciones antes de compartir el acceso con el cliente. No se han creado recursos externos automáticamente.
 
 ## Calidad y seguridad
 
