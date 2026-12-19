@@ -1,5 +1,18 @@
 # Piloto gratuito de HeavyT
 
+## Piloto publicado
+
+- Aplicación: [HeavyT](https://heavyt-vr8g.onrender.com).
+- Servicio Render Free en Virginia, administrado por el Blueprint del repositorio y con despliegues después de los checks de GitHub.
+- Base PostgreSQL 17 en Neon Free, separada de localhost y conectada directamente con TLS.
+- Base inicial: un administrador y 90 ejercicios permanentes con sus imágenes. No se importaron los usuarios ni las rutinas de desarrollo.
+- Verificado: `/up`, inicio y cierre de sesión del administrador, logo y las 90 imágenes públicas con HTTP 200.
+- Recuperación: solicitud desde la app publicada y entrega a Gmail confirmada en Brevo. No se cambió la contraseña del administrador durante la prueba.
+- Remitente configurado: `heavyt974@gmail.com`. Brevo sustituye el dominio de envío por `brevosend.com` y mantiene el Gmail como dirección de respuesta. La clave está restringida al correo transaccional y guardada como secreto en Render.
+- Respaldo inicial privado creado en `tmp/backups`, excluido de Git. Los respaldos diarios no están automatizados; seguir el procedimiento de esta guía.
+
+Antes de dar acceso al cliente, registrar sus cuentas en esta base y comprobar con ellas la creación, asignación y registro de una rutina. Los datos y cuentas de localhost no se sincronizan automáticamente con la app publicada.
+
 ## Servicios elegidos
 
 - **Render Free:** Rails e Inertia/React en el mismo servicio. `render.yaml` declara el plan gratuito y no crea una base de pago.
